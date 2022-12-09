@@ -30,14 +30,34 @@ sudo 'desired Python version path' setup.py install
 
 ## Troubleshooting Docker
 
-### DGII Failure with Exit Code 1
+### DGII Failure
 Build the DGII dockerfile with a command similar to the following 
 ``` 
 docker build -f dockerfiles/Dockerfile.DGII -t tsotsoslab/smiler_dgii:1.3.0 ./ 
 ```
-If you receive an error with ``` exit code: 1 ```, add the following line to ``` Dockerfile.DGII ``` before the line ``` RUN pip3 install opencv-python ```
+If you receive the error ending with
+```
+#5 12.25 You should consider upgrading via the 'pip install --upgrade pip' command.
+```
+add the following line to ``` Dockerfile.DGII ``` before the line ``` RUN pip3 install opencv-python ```
 ```
 RUN pip install --upgrade pip
+```
+
+### ML-Net Failure
+Build the ML-Net dockerfile with a command similar to the following
+``` 
+docker build -f dockerfiles/Dockerfile.MLNet -t tsotsoslab/smiler_mlnet:1.3.0 ./ 
+```
+If you receive the error ending with
+```
+#6 0.723 ERROR: This script does not work on Python 2.7 The minimum supported Python version is 3.7. Please use https://bootstrap.pypa.io/pip/2.7/get-pip.py instead.
+```
+add ``` pip/2.7/ ``` to the bootstrap link in ``` Dockerfile.MLNet ``` so the ``` RUN cd /tmp && \ ``` command appears as follows
+```
+RUN cd /tmp && \
+    wget https://bootstrap.pypa.io/pip/2.7/get-pip.py && \
+    python get-pip.py
 ```
 
 
