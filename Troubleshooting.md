@@ -28,4 +28,17 @@ MATLAB Engine API for Python can only be installed for specific versions of Pyth
 sudo 'desired Python version path' setup.py install
 ```
 
+## Troubleshooting Docker
+
+### DGII Failure with Exit Code 1
+Build the DGII dockerfile with a command similar to the following 
+``` 
+docker build -f dockerfiles/Dockerfile.DGII -t tsotsoslab/smiler_dgii:1.3.0 ./ 
+```
+If you receive an error with ``` exit code: 1 ```, add the following line to ``` Dockerfile.DGII ``` before the line ``` RUN pip3 install opencv-python ```
+```
+RUN pip install --upgrade pip
+```
+
+
 
